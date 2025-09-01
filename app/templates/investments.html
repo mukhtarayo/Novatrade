@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Your Investments</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Started</th>
+      <th>Principal ({{ currency }})</th>
+      <th>Target ({{ currency }})</th>
+      <th>Days</th>
+      <th>Status</th>
+      <th>Progress</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in items %}
+    <tr>
+      <td>{{ i.started_at.strftime('%Y-%m-%d') if i.started_at else '—' }}</td>
+      <td>{{ '%.2f'|format(i.principal_usd or 0) }}</td>
+      <td>{{ '%.2f'|format(i.target_return_usd or 0) }}</td>
+      <td>{{ i.days or 0 }}</td>
+      <td>{% if i.is_active %}Active{% else %}Completed{% endif %}</td>
+      <td>{{ i.percent_complete() }}%</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No investments yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

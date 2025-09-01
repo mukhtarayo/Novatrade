@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Admin — Users</h2>
+<form action="{{ url_for('admin.settle_due') }}" method="post" style="margin-bottom:1rem;">
+  <button type="submit">Settle Matured Investments</button>
+</form>
+<table class="table">
+  <thead><tr><th>ID</th><th>Email</th><th>KYC</th><th>Suspended</th><th>Balance</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for u in items %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td><a href="{{ url_for('admin.user_detail', uid=u.id) }}">{{ u.email }}</a></td>
+      <td>{{ u.kyc_level or '—' }}</td>
+      <td>{{ 'Yes' if u.is_suspended else 'No' }}</td>
+      <td>{{ currency }} {{ '%.2f'|format(u.balance_usd or 0) }}</td>
+      <td><a class="btn" href="{{ url_for('admin.user_detail', uid=u.id) }}">Open</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

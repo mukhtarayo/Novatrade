@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Your Complaints</h2>
+<form method="post" action="{{ url_for('core.support_complaint') }}" class="form">
+  <label>Subject <input type="text" name="subject" required></label>
+  <label>Message <textarea name="message" required></textarea></label>
+  <button type="submit">Submit</button>
+</form>
+
+<table class="table">
+  <thead><tr><th>When</th><th>Subject</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for c in items %}
+      <tr>
+        <td>{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.status }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="3">No complaints.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

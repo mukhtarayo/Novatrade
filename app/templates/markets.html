@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Markets</h2>
+<div class="banner" style="background-image:url('{{ url_for('static', filename='img/world-map-stocks.jpg') }}');"></div>
+
+<div class="chart-card">
+  <div class="chart-header">
+    <div>BTC/USD</div>
+    <div class="actions">
+      <button>Buy</button>
+      <button>Sell</button>
+    </div>
+  </div>
+  <div class="chart-embed">
+    <!-- TradingView-like placeholder -->
+    <iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=f1f3f6&hide_top_toolbar=1&hidevolume=1&studies=[]" style="width:100%;height:520px;border:0;"></iframe>
+  </div>
+</div>
+{% endblock %}

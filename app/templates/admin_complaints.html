@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Admin — Complaints ({{ status }})</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>User</th><th>Subject</th><th>Status</th><th>When</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for c in items %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td><a href="{{ url_for('admin.user_detail', uid=c.user_id) }}">{{ c.user.email }}</a></td>
+      <td>{{ c.subject }}</td>
+      <td>{{ c.status }}</td>
+      <td>{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        {% if c.status == 'OPEN' %}
+        <form method="post" action="{{ url_for('admin.complaints_resolve', cid=c.id) }}"><button type="submit">Resolve</button></form>
+        {% else %}-{% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No complaints.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

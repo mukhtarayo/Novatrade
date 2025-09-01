@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="hero" style="background-image:url('{{ url_for('static', filename='img/crypto-icons-city.jpg') }}');">
+  <div class="overlay">
+    <h1>Welcome to {{ app_name }}</h1>
+    <p>Trade crypto confidently — fast, secure, transparent.</p>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <img src="{{ url_for('static', filename='img/monitor-candles.jpg') }}" alt="Live charts">
+    <h3>Live Rates & Charts</h3>
+    <p>Track markets in real-time with a clean, big chart.</p>
+  </div>
+  <div class="card">
+    <img src="{{ url_for('static', filename='img/trader-multi-screens.jpg') }}" alt="Dashboard">
+    <h3>Smart Dashboard</h3>
+    <p>One place for investments, withdrawals, and KYC.</p>
+  </div>
+  <div class="card">
+    <img src="{{ url_for('static', filename='img/id-card-kyc.jpg') }}" alt="KYC">
+    <h3>Verified & Secure</h3>
+    <p>Submit ID once; deposits unlock after approval.</p>
+  </div>
+  <div class="card">
+    <img src="{{ url_for('static', filename='img/transparent-reporting.jpg') }}" alt="Reports">
+    <h3>Transparent Reporting</h3>
+    <p>See your investment progress day by day.</p>
+  </div>
+</div>
+{% endblock %}
